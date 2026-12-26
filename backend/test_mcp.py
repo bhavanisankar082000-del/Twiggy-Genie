@@ -1,4 +1,3 @@
-
 import asyncio
 from mcp import ClientSession
 from mcp.client.streamable_http import streamablehttp_client
@@ -18,14 +17,11 @@ async def main():
             await session.initialize()
 
             result = await session.call_tool(
-                "search_restaurants",
-                {
-                    "diet": "nonveg",
-                    "max_eta": 120
-                }
+                "place_order",
+                {"confirmation_id": "CONF-B0CF4A8E"}
             )
 
-            print("\nDELIVERY ETA TEST RESULT:\n")
+            print("\nHIGH VALUE PLACE ORDER RESULT:\n")
             print(result)
 
 
