@@ -76,7 +76,7 @@ function App() {
         },
         body: JSON.stringify({
           message: userMessage,
-          history: []
+           history: messages
         })
       })
 

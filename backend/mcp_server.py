@@ -53,6 +53,7 @@ def search_restaurants(
     max_price: float = 0,
     min_rating: float = 0,
     max_eta: int = 0,
+    restaurant_name: str = "",
     ctx: Context = None
 ) -> dict:
     try:
@@ -90,13 +91,16 @@ def search_restaurants(
 
         for restaurant in restaurants:
             if profile["city"].lower() != str(restaurant.get("city", "")).lower():
-                continue
+                 continue
+
+            if restaurant_name and restaurant_name.lower() not in str(restaurant.get("name", "")).lower():
+                 continue
 
             if cuisine and cuisine.lower() not in str(restaurant.get("cuisine", "")).lower():
-                continue
+                  continue
 
-            if not is_restaurant_open(restaurant):
-                continue
+            if not is_restaurant_open(restaurant) and not restaurant_name:
+                   continue
 
             if float(restaurant.get("rating") or 0) < min_rating:
                 continue
@@ -184,9 +188,7 @@ def get_menu(
         if restaurant is None:
             return {"error": "Restaurant not found"}
 
-        if not is_restaurant_open(restaurant):
-            return {"error": "Restaurant is currently closed"}
-
+     
         menu = [
             clean_dish(d)
             for d in dishes
