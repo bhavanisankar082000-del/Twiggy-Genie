@@ -8,7 +8,8 @@ from services.auth import (
     login,
     get_user_from_token,
     get_user_profile,
-    update_delivery_address
+    update_delivery_address,
+    update_diet_preference
 )
 from services.orders import (
     preview_order,
@@ -422,6 +423,29 @@ def save_delivery_address(
             "message": "Delivery address updated successfully",
             "profile": get_user_profile(user_id)
         }
+
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error))
+class DietPreferenceRequest(BaseModel):
+    diet: str
+
+
+@app.post("/auth/diet-preference")
+def update_diet(
+    data: DietPreferenceRequest,
+    authorization: str = Header(default="")
+):
+    if not authorization.startswith("Bearer "):
+        raise HTTPException(
+            status_code=401,
+            detail="Authentication required"
+        )
+
+    token = authorization.replace("Bearer ", "", 1).strip()
+
+    try:
+        user_id = get_user_from_token(token)
+        return update_diet_preference(user_id, data.diet)
 
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error))

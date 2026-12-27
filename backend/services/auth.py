@@ -1,4 +1,5 @@
 
+
 import sqlite3
 import secrets
 import hashlib
@@ -286,5 +287,28 @@ def update_delivery_address(
 
     return {
         "message": "Delivery address updated successfully",
+        "profile": get_user_profile(user_id)
+    }
+def update_diet_preference(user_id, diet):
+    allowed_diets = ["veg", "nonveg", "jain", "eggetarian"]
+
+    if diet not in allowed_diets:
+        raise ValueError("Invalid diet preference")
+
+    with get_connection() as connection:
+        cursor = connection.execute(
+            """
+            UPDATE users
+            SET diet = ?
+            WHERE user_id = ?
+            """,
+            (diet, user_id)
+        )
+
+        if cursor.rowcount == 0:
+            raise ValueError("User not found")
+
+    return {
+        "message": "Diet preference updated successfully",
         "profile": get_user_profile(user_id)
     }
